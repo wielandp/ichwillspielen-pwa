@@ -9,14 +9,14 @@
       <!-- <span>{{ daystring }}</span> -->
       <span [class.d-large]="_eventServer.currentLayout=='large'" >{{ _eventServer.daystring }}</span>
       <div class="spacer"></div>
-      <button mat-icon-button [class.d-large]="_eventServer.currentLayout=='large'">
-        <mat-icon [class.d-large]="_eventServer.currentLayout=='large'" (click)="onPrev()" matTooltip="Prev">navigate_before</mat-icon>
+      <button mat-icon-button [class.d-large]="_eventServer.currentLayout=='large'" (click)="onPrev()" matTooltip="Prev">
+        <mat-icon [class.d-large]="_eventServer.currentLayout=='large'">navigate_before</mat-icon>
       </button>
-      <button mat-icon-button [class.d-large]="_eventServer.currentLayout=='large'">
-        <mat-icon [class.d-large]="_eventServer.currentLayout=='large'" (click)="onNext()" matTooltip="Next">navigate_next</mat-icon>
+      <button mat-icon-button [class.d-large]="_eventServer.currentLayout=='large'" (click)="onNext()" matTooltip="Next">
+        <mat-icon [class.d-large]="_eventServer.currentLayout=='large'">navigate_next</mat-icon>
       </button>
-      <button mat-icon-button [class.d-large]="_eventServer.currentLayout=='large'">
-        <mat-icon [class.d-large]="_eventServer.currentLayout=='large'" (click)="onRefresh()" matTooltip="Reload">refresh11</mat-icon>
+      <button mat-icon-button [class.d-large]="_eventServer.currentLayout=='large'" (click)="onRefresh()" matTooltip="Reload">
+        <mat-icon [class.d-large]="_eventServer.currentLayout=='large'">refresh11</mat-icon>
       </button>
       <mat-menu #appMenu="matMenu">
         <button mat-menu-item (click)="openSignIn()">
@@ -35,9 +35,8 @@
           <mat-icon>info</mat-icon>Über V {{_eventServer.version}}
         </button>
       </mat-menu>
-      <button mat-icon-button [class.d-large]="_eventServer.currentLayout=='large'">
-        <mat-icon [class.d-large]="_eventServer.currentLayout=='large'" matTooltip="more"
-        [matMenuTriggerFor]="appMenu">more_vert</mat-icon>
+      <button mat-icon-button [class.d-large]="_eventServer.currentLayout=='large'" [matMenuTriggerFor]="appMenu" matTooltip="more">
+        <mat-icon [class.d-large]="_eventServer.currentLayout=='large'">more_vert</mat-icon>
       </button>    
     </div>
 </div>

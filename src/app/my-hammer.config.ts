@@ -1,5 +1,5 @@
 import { HammerGestureConfig } from "@angular/platform-browser";
-import * as hammer from "hammerjs";
+import * as hammer from "@egjs/hammerjs";
 import { Injectable } from '@angular/core';
  
 @Injectable()

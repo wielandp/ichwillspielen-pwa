@@ -10,7 +10,8 @@ import { AuthService } from '../services/auth.service';
 @Component({
   selector: 'app-dialog-edit',
   templateUrl: './dialog-edit.component.html',
-  styleUrls: ['./dialog-edit.component.scss']
+    styleUrls: ['./dialog-edit.component.scss'],
+    standalone: false
 })
 export class DialogEditComponent implements OnInit {
   public eventModel: Event;
@@ -28,7 +29,7 @@ export class DialogEditComponent implements OnInit {
   ) {
     this.codes = this.auth.codes();
     // this.currentLayout = data.layout;
-    console.log("edit layout="+data.layout+" zeitend="+data.zeitend);
+    // console.log("edit layout="+data.layout+" zeitend="+data.zeitend);
    }
 
   ngOnInit() {

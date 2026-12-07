@@ -63,3 +63,13 @@ cmd.txt
 /src/app/upload/serviceAccount.json
 /src/app/upload/notpaid.xlsx
 /src/app/upload/plan open codes.xlsx
+
+# IDE - Visual Studio
+/.vs/
+
+# build artifacts
+/app.tgz
+
+# generated build info
+/src/app/generated/
+*.bak

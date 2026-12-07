@@ -11,10 +11,7 @@
     <form #editForm="ngForm" [class.d-large]="data.layout=='large'">
         <p style="margin-bottom: 3px;">Login für Buchung auf Rechnung</p>
         
-        <firebase-ui
-        (signInSuccessWithAuthResult)="successCallback($event)"
-        (signInFailure)="errorCallback($event)">
-        </firebase-ui>
+        <div id="firebaseui-auth-container"></div>
 
         <!-- <button [class.d-large]="data.layout=='large'" (click)="auth.GoogleAuth(loginname, loginpw)">
             <i class="fa fa-google"></i> Login mit Google
@@ -50,7 +47,7 @@
         <!-- <button style="margin-left: 20px;" mat-dialog-close mat-dialog-close='{ "codes": 1}'>Codes</button> -->
         <!-- <button style="margin-left: 20px;" (click)="codes()">Codes</button> -->
         <div class="infotext"  [class.d-large]="data.layout=='large'"style="margin-top: 10px;" *ngIf="codes">
-            {{codes.count18}} x 18€ - {{codes.count21}} x 21€ - {{codes.count26}} x 26€
+            {{codes.count20}} x 20€ - {{codes.count23}} x 23€ - {{codes.count28}} x 28€
         </div>
 
         <br>

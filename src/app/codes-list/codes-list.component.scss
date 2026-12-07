@@ -41,7 +41,6 @@ $faktor3-large: calc(#{$faktor - 1});
   .toolbar {
     position: sticky;
     height: calc(56px * #{$faktor});
-    margin: -2px;
     display: flex;
     align-items: center;
     background-color: rgb(216, 8, 8);
@@ -79,7 +78,7 @@ table {
     flex-direction: column;
 }
 
-.mat-spinner {
+.mat-mdc-progress-spinner {
     position: fixed;
     top: 50%;
     left: 50%;
@@ -88,13 +87,21 @@ table {
     z-index: 1;
 }
 
-.mat-icon-button.d-large {
+.mat-mdc-icon-button.d-large {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
     line-height: calc(24px * #{$faktor-large});
     font-size: calc(14px * #{$faktor-large});
     width: calc(40px * #{$faktor-large});
     height: calc(40px * #{$faktor-large});
 }
-.mat-icon-button {
+.mat-mdc-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
     line-height: calc(24px * #{$faktor});
     font-size: calc(14px * #{$faktor});
     width: calc(40px * #{$faktor});
@@ -114,6 +121,11 @@ table {
     height: calc(24px * #{$faktor});
     font-size: calc(24px * #{$faktor});
     // padding-right: calc(16px * #{$faktor3});
+}
+
+.mat-mdc-icon-button .mat-icon,
+.mat-mdc-icon-button .mat-icon.d-large {
+    margin: 0;
 }
 
 .mat-column-paid {

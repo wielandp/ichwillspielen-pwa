@@ -41,7 +41,6 @@ $faktor3-large: calc(#{$faktor - 1});
   .toolbar {
     position: sticky;
     height: calc(56px * #{$faktor});
-    margin: -2px;
     display: flex;
     align-items: center;
     background-color: rgb(216, 8, 8);
@@ -84,7 +83,7 @@ table {
     overflow: auto;
 }
 
-.mat-spinner {
+.mat-mdc-progress-spinner {
     position: fixed;
     top: 50%;
     left: 50%;
@@ -93,13 +92,21 @@ table {
     z-index: 1;
 }
 
-.mat-icon-button.d-large {
+.mat-mdc-icon-button.d-large {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
     line-height: calc(24px * #{$faktor-large});
     font-size: calc(14px * #{$faktor-large});
     width: calc(40px * #{$faktor-large});
     height: calc(40px * #{$faktor-large});
 }
-.mat-icon-button {
+.mat-mdc-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
     line-height: calc(24px * #{$faktor});
     font-size: calc(14px * #{$faktor});
     width: calc(40px * #{$faktor});
@@ -121,6 +128,11 @@ table {
     // padding-right: calc(16px * #{$faktor3});
 }
 
+.mat-mdc-icon-button .mat-icon,
+.mat-mdc-icon-button .mat-icon.d-large {
+    margin: 0;
+}
+
 .mat-column-zeit.d-large {
     max-width: calc(48px * #{$faktor-large});
 }
@@ -129,31 +141,31 @@ table {
     padding-left: 5px;
 }
 
-.mat-row.d-large {
+.mat-mdc-row.d-large {
     min-height: calc(48px * #{$faktor-large});
 }
-.mat-row {
+.mat-mdc-row {
     min-height: calc(48px * #{$faktor});
 }
 
-.mat-header-row.d-large {
+.mat-mdc-header-row.d-large {
     min-height: calc(24px * #{$faktor-large});
 }
-.mat-header-row {
+.mat-mdc-header-row {
     min-height: calc(24px * #{$faktor});
 }
 
-.mat-header-cell.d-large {
+.mat-mdc-header-cell.d-large {
     font-size: calc(12px * #{$faktor-large});
 }
-.mat-header-cell {
+.mat-mdc-header-cell {
     justify-content: center;
     font-size: calc(12px * #{$faktor});
     // width: 98%;
     // padding-left: .5rem;
 }
 
-.mat-row-current {
+.mat-row-current .mat-mdc-cell {
     border-bottom-color: red;
 }
 
@@ -169,19 +181,19 @@ table {
     margin-left: 3rem;
 }
 
-.mat-cell.d-large {
+.mat-mdc-cell.d-large {
     font-size: calc(16px * #{$faktor-large});
 }
-.mat-cell {
+.mat-mdc-cell {
     padding-right: 0;
     justify-content: center;
     font-size: calc(16px * #{$faktor});
 }
 
-.mat-raised-button.d-large {
+.mat-mdc-raised-button.d-large {
     font-size: calc(16px * #{$faktor-large});
 }
-.mat-raised-button {
+.mat-mdc-raised-button {
     display: inline-block;
     word-wrap: break-word;
     white-space: normal;
@@ -191,17 +203,17 @@ table {
     font-size: calc(16px * #{$faktor});
 }
 
-.platz18 {
+.platz22 {
     padding: 8px 2px;
     background-color: rgb(247, 247, 181);
 }
 
-.platz21 {
+.platz25 {
     padding: 8px 2px;
     background-color: lightgreen;
 }
 
-.platz26 {
+.platz28 {
     padding: 8px 2px;
     background-color: rgb(247, 91, 91);
 }
@@ -233,6 +245,6 @@ table {
     max-height:  calc(24px * #{$faktor2});
 }
 
-.isAdminIndicator {
+.mat-mdc-header-cell.isAdminIndicator {
     background-color: red;
 }

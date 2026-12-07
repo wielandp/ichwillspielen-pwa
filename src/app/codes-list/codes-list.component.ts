@@ -14,7 +14,8 @@ class Code {
 @Component({
   selector: 'app-codes-list',
   templateUrl: './codes-list.component.html',
-  styleUrls: ['./codes-list.component.scss']
+    styleUrls: ['./codes-list.component.scss'],
+    standalone: false
 })
 export class CodesListComponent implements OnInit {
   codesList: any[];

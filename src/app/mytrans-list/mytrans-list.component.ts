@@ -14,7 +14,8 @@ class Hist {
 @Component({
   selector: 'app-mytrans-list',
   templateUrl: './mytrans-list.component.html',
-  styleUrls: ['./mytrans-list.component.scss']
+    styleUrls: ['./mytrans-list.component.scss'],
+    standalone: false
 })
 export class MytransListComponent implements OnInit {
   myHistList: any[];

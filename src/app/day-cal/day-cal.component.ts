@@ -9,9 +9,15 @@ import { SignInComponent } from '../components/sign-in/sign-in.component';
 import { Event } from '../event';
 import { EventService } from '../event.service';
 import { AuthService } from '../services/auth.service';
-import * as Hammer from "hammerjs";
+import Hammer from "@egjs/hammerjs";
 //import { HammerModule } from '@angular/platform-browser';
 import { environment } from 'src/environments/environment';
+
+// @egjs/hammerjs types its default export as the module namespace, but the
+// runtime default export is the Hammer constructor.
+const HammerCtor = Hammer as unknown as new (element: HTMLElement) => {
+  on: (events: string, handler: (ev: any) => void) => void;
+};
 
 // const price = {
 //   '7': 21,  '8': 21,  '9': 21, '10': 21, '11': 21, '12': 21, '13': 21, '14': 21, '15': 21, '16': 21, '17': 21, '18': 21, '19': 21, '20': 21, '21': 21, '22': 21, '23': 21,
@@ -24,23 +30,23 @@ import { environment } from 'src/environments/environment';
 // };
 
 const price = {
-  '7': 21,'107': 18,'207': 18,'307': 18,'407': 18,'507': 18,'607': 21,
-  '8': 21,'108': 18,'208': 18,'308': 18,'408': 18,'508': 18,'608': 21,
-  '9': 21,'109': 18,'209': 18,'309': 18,'409': 18,'509': 18,'609': 21,
- '10': 21,'110': 18,'210': 18,'310': 18,'410': 18,'510': 18,'610': 21,
- '11': 21,'111': 18,'211': 18,'311': 18,'411': 18,'511': 18,'611': 21,
- '12': 21,'112': 18,'212': 18,'312': 18,'412': 18,'512': 18,'612': 21,
- '13': 21,'113': 18,'213': 18,'313': 18,'413': 18,'513': 18,'613': 21,
- '14': 21,'114': 21,'214': 21,'314': 21,'414': 21,'514': 21,'614': 21,
- '15': 21,'115': 21,'215': 21,'315': 21,'415': 21,'515': 21,'615': 21,
- '16': 21,'116': 21,'216': 21,'316': 21,'416': 21,'516': 21,'616': 21,
- '17': 21,'117': 26,'217': 26,'317': 26,'417': 26,'517': 26,'617': 21,
- '18': 21,'118': 26,'218': 26,'318': 26,'418': 26,'518': 26,'618': 21,
- '19': 21,'119': 26,'219': 26,'319': 26,'419': 26,'519': 26,'619': 21,
- '20': 21,'120': 26,'220': 26,'320': 26,'420': 26,'520': 26,'620': 21,
- '21': 21,'121': 18,'221': 18,'321': 18,'421': 18,'521': 18,'621': 21,
- '22': 21,'122': 18,'222': 18,'322': 18,'422': 18,'522': 18,'622': 21,
- '23': 21,'123': 18,'223': 18,'323': 18,'423': 18,'523': 18,'623': 21,
+  '7': 25,'107': 22,'207': 22,'307': 22,'407': 22,'507': 22,'607': 25,
+  '8': 25,'108': 22,'208': 22,'308': 22,'408': 22,'508': 22,'608': 25,
+  '9': 25,'109': 22,'209': 22,'309': 22,'409': 22,'509': 22,'609': 25,
+ '10': 25,'110': 22,'210': 22,'310': 22,'410': 22,'510': 22,'610': 25,
+ '11': 25,'111': 22,'211': 22,'311': 22,'411': 22,'511': 22,'611': 25,
+ '12': 25,'112': 22,'212': 22,'312': 22,'412': 22,'512': 22,'612': 25,
+ '13': 25,'113': 22,'213': 22,'313': 22,'413': 22,'513': 22,'613': 25,
+ '14': 25,'114': 25,'214': 25,'314': 25,'414': 25,'514': 25,'614': 25,
+ '15': 25,'115': 25,'215': 25,'315': 25,'415': 25,'515': 25,'615': 25,
+ '16': 25,'116': 25,'216': 25,'316': 25,'416': 25,'516': 25,'616': 25,
+ '17': 25,'117': 28,'217': 28,'317': 28,'417': 28,'517': 28,'617': 25,
+ '18': 25,'118': 28,'218': 28,'318': 28,'418': 28,'518': 28,'618': 25,
+ '19': 25,'119': 28,'219': 28,'319': 28,'419': 28,'519': 28,'619': 25,
+ '20': 25,'120': 28,'220': 28,'320': 28,'420': 28,'520': 28,'620': 25,
+ '21': 25,'121': 22,'221': 22,'321': 22,'421': 22,'521': 22,'621': 25,
+ '22': 25,'122': 22,'222': 22,'322': 22,'422': 22,'522': 22,'622': 25,
+ '23': 25,'123': 22,'223': 22,'323': 22,'423': 22,'523': 22,'623': 25,
 };
 
 const zeroPad = (num: string | number, places: number) => String(num).padStart(places, '0')
@@ -48,7 +54,8 @@ const zeroPad = (num: string | number, places: number) => String(num).padStart(p
 @Component({
   selector: 'app-day-cal',
   templateUrl: './day-cal.component.html',
-  styleUrls: ['./day-cal.component.scss']
+    styleUrls: ['./day-cal.component.scss'],
+    standalone: false
 })
 export class DayCalComponent implements OnInit {
   displayedColumns: string[] = ['zeit', 'platz1', 'platz2', 'platz3'];
@@ -110,6 +117,7 @@ export class DayCalComponent implements OnInit {
     }
     // console.log("openEdit wert="+wert);
     // console.log("openEdit zeit="+param.zeit+" zeitend="+zeitend);
+    this.blurActiveElement();
     let ref = this.dialog.open(DialogEditComponent,
         { data: { id: param.id, 
                   datum: this._eventServer.daystring, 
@@ -132,7 +140,7 @@ export class DayCalComponent implements OnInit {
     if (idx < 0) {
       if (!pref || !o) {
         ref.componentInstance.eventModel = new Event(0, undefined, undefined,
-           zeitend, "", "", "", "1", 0, wert);
+           zeitend, "", "", "", "0", 0, wert);
       } else {
         ref.componentInstance.eventModel = new Event(0, undefined, undefined, 
           zeitend, o.firstname, o.lastname,
@@ -293,8 +301,9 @@ export class DayCalComponent implements OnInit {
       if (enddtgetHours == 0) { enddtgetHours = 24; } 
       if (h >= ev.startdt.getHours() && h*100 < (enddtgetHours*100+ev.enddt.getMinutes())) {
         let fn = "";
-        if (ev.firstname != "") {
-          fn = ", "+ev.firstname
+
+        if (ev.firstname.trim() != "") {
+          fn = ", "+ev.firstname.trim()
         }
         if (ev.typ < 1) {
           p[ev.userId].id = ev.id;
@@ -306,7 +315,7 @@ export class DayCalComponent implements OnInit {
           p[ev.userId].id = 0;
           p[ev.userId].class = "platzAbo";
         }
-        p[ev.userId].name = ev.lastname + fn;
+        p[ev.userId].name = ev.lastname.trim() + fn;
         p[ev.userId].typ = ev.typ.toString();
       }
     }
@@ -345,7 +354,7 @@ export class DayCalComponent implements OnInit {
     this.dataTable = [];
     for(var h:number = 7; h<=23; h++) {
       let p = ac.platz(h, data);
-      // console.log("httpParse zeit="+zeroPad(h, 2));
+      console.log("httpParse zeit="+zeroPad(h, 2));
       this._eventServer.day.setHours(h);
       this.dataTable.push({
         zeit: zeroPad(h, 2),
@@ -371,7 +380,28 @@ export class DayCalComponent implements OnInit {
     return this.dataTable;
   }
 
+  /**
+   * MatDialog marks the app root aria-hidden while a dialog is open. Chrome
+   * reports a violation if that subtree still contains focus, so drop focus
+   * before opening a dialog.
+   */
+  private blurActiveElement() {
+    const active = document.activeElement as HTMLElement | null;
+    if (active && active !== document.body) {
+      active.blur();
+    }
+  }
+
   openSignIn() {
+    // Let the menu close and restore focus to its trigger first, then drop
+    // focus so MatDialog doesn't hide an ancestor of the focused element.
+    setTimeout(() => {
+      this.blurActiveElement();
+      this.openSignInDialog();
+    });
+  }
+
+  private openSignInDialog() {
     if (this.backCounter < 1) {
       window.history.pushState({}, '');
       this.backCounter++;
@@ -410,7 +440,7 @@ export class DayCalComponent implements OnInit {
     this.refresh();
 
     this.swipeelement = window.document.getElementById('mytable');
-    this.swipemc = new Hammer(this.swipeelement);
+    this.swipemc = new HammerCtor(this.swipeelement);
     let fObj = this;
     this.swipemc.on("swipeleft swiperight", function(ev) {
       if (ev.type == "swipeleft") {
@@ -440,6 +470,7 @@ export class DayCalComponent implements OnInit {
     } else {
       this.currentHour = "";
     }
+    console.log("this.currentHour=", this.currentHour);
     // this.dataSource = ELEMENT_DATA;
     this._eventServer.setDayString();
     // console.log("call getEvents with "+this._eventServer.day);

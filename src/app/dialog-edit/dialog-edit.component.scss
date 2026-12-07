@@ -9,25 +9,25 @@ $faktor-large2: 1.4;
     // height: 320px,
 // }
 
-.mat-dialog-title.d-large {
+.mat-mdc-dialog-title.d-large {
     // line-height: calc(32 * #{$faktor-large});
     font-size: calc(20px * #{$faktor-large});
 }
-.mat-dialog-title {
+.mat-mdc-dialog-title {
     // line-height: calc(32 * #{$faktor-large});
     font-size: calc(20px * #{$faktor});
 }
 
-.mat-button.d-large {
+.mat-mdc-button.d-large {
     // line-height: calc(32 * #{$faktor-large});
     font-size: calc(14px * #{$faktor-large2});
 }
-.mat-button {
+.mat-mdc-button {
     // line-height: calc(32 * #{$faktor-large});
     font-size: calc(14px * #{$faktor});
 }
 
-.mat-form-field.d-large {
+.mat-mdc-form-field.d-large {
     width: 260px;
 }
    
@@ -38,4 +38,12 @@ form.d-large {
 form {
     // line-height: calc(32 * #{$faktor-large});
     font-size: calc(16px * #{$faktor});
+}
+
+.whatsapp-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    padding: 0;
 }

@@ -7,7 +7,8 @@ import { Component, OnInit } from '@angular/core';
       page-not-found works!
     </p>
   `,
-  styles: []
+    styles: [],
+    standalone: false
 })
 export class PageNotFoundComponent implements OnInit {
 

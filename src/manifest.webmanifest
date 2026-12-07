@@ -6,6 +6,7 @@
   "display": "standalone",
   "scope": "/pwa/",
   "start_url": "/pwa/",
+  "version": "0.6.7",
   "icons": [
     {
       "src": "assets/icons/icon-72x72.png",

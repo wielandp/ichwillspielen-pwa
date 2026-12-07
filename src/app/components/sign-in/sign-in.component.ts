@@ -1,32 +1,96 @@
-import { Component, OnInit, Inject } from '@angular/core';
+import { Component, OnInit, AfterViewInit, OnDestroy, Inject, NgZone } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 // import {FormBuilder, FormControl } from '@angular/forms';
 // import { AuthService } from "./services/auth.service";
 import { AuthService } from "../../services/auth.service";
 import { EventService } from '../../event.service';
-import { Observable } from 'rxjs';
+import { Observable, Subscription } from 'rxjs';
+import * as firebaseui from 'firebaseui';
+import firebase from 'firebase/compat/app';
+import 'firebase/compat/auth';
 
 @Component({
   selector: 'app-sign-in',
   templateUrl: './sign-in.component.html',
-  styleUrls: ['./sign-in.component.scss']
+    styleUrls: ['./sign-in.component.scss'],
+    standalone: false
 })
-export class SignInComponent implements OnInit {
+export class SignInComponent implements OnInit, AfterViewInit, OnDestroy {
   layout: string;
   codes: any;
   loginname: string;
   loginpw: string;
   // autoReload: boolean;
 
+  private ui: firebaseui.auth.AuthUI | null = null;
+  private authSubscription: Subscription;
+
   constructor(
     public _eventServer: EventService,
     public auth: AuthService,
     // public dialogRef: MatDialogRef<SignInComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
+    private ngZone: NgZone,
   ) {
     this.codes = this.auth.codes();
     // console.log("layout="+data.layout);
     this.auth.afAuth.authState.subscribe(this.firebaseAuthChangeListener);
+    this.authSubscription = this.auth.afAuth.authState.subscribe(user => {
+      if (!user) {
+        // Let Angular render the guest view and its FirebaseUI container first.
+        setTimeout(() => this.startFirebaseUi());
+      }
+    });
+  }
+
+  private startFirebaseUi() {
+    const container = document.getElementById('firebaseui-auth-container');
+    if (!container || container.childElementCount > 0) {
+      return;
+    }
+
+    if (!this.ui) {
+      this.ui = firebaseui.auth.AuthUI.getInstance()
+        ?? new firebaseui.auth.AuthUI(firebase.auth());
+    }
+
+    this.ui.start(container, {
+      signInFlow: 'popup',
+      signInOptions: [
+        firebase.auth.GoogleAuthProvider.PROVIDER_ID,
+        {
+          requireDisplayName: false,
+          provider: firebase.auth.EmailAuthProvider.PROVIDER_ID,
+        },
+      ],
+      tosUrl: 'https://tklhalle.de/tos',
+      privacyPolicyUrl: 'https://tklhalle.de/privacy',
+      callbacks: {
+        signInSuccessWithAuthResult: (authResult, redirectUrl) => {
+          this.ngZone.run(() => {
+            this.successCallback({ authResult, redirectUrl });
+          });
+          return false;
+        },
+        signInFailure: (error) => {
+          this.ngZone.run(() => {
+            this.errorCallback({
+              code: error.code,
+              credential: error.credential,
+            });
+          });
+          return Promise.reject();
+        },
+      },
+    });
+  }
+
+  ngOnDestroy() {
+    this.authSubscription?.unsubscribe();
+  }
+
+  ngAfterViewInit() {
+    this.startFirebaseUi();
   }
 
   // async codes() {
@@ -45,13 +109,13 @@ export class SignInComponent implements OnInit {
         // console.log("login pref=", o);
       }
       if (!o) { o = {name: "", pw: ""} }
-      console.log('firebaseAuthChangeListener Logged in with '+o.name+', '+o.pw+' :) ', response.user);
+      // console.log('firebaseAuthChangeListener Logged in with '+o.name+', '+o.pw+' :) ', response.user);
   
       if (this.auth) {
         this.auth.updateUserData(response.user, o.name, o.pw);
       }
     } else {
-      console.log('firebaseAuthChangeListener Logged out :(');
+      // console.log('firebaseAuthChangeListener Logged out :(');
     }
   }
 
@@ -77,10 +141,25 @@ export class SignInComponent implements OnInit {
         return;
       }
     }
+    if (this._eventServer.isAdmin) {  // already logged in -> logout
+      this._eventServer.logout().subscribe(
+        data => {
+          this._eventServer.isAdmin = false;
+          console.log("logout success!", data);
+          // console.log("olduid="+this.old)
+          // this.refresh();
+        },
+        error => {
+          this._eventServer.isAdmin = true;
+          console.log("logout error!", error);
+          // this._snackBar.open("Fehler beim Speichern: "+error.error.text, "Ok");
+        },
+      );
+    } else {
     this._eventServer.login(user, pw).subscribe(
       data => {
         this._eventServer.isAdmin = true;
-        console.log("login success!", data);
+          console.log("login success! "+pw, data);
         // console.log("olduid="+this.old)
         // this.refresh();
       },
@@ -90,11 +169,11 @@ export class SignInComponent implements OnInit {
         // this._snackBar.open("Fehler beim Speichern: "+error.error.text, "Ok");
       },
     );
-
+    }
   }
 
-  successCallback(event) {
-    console.log("successCallback "+this.loginname+", "+this.loginpw, event);
+  successCallback(event:any) {
+    // console.log("successCallback "+this.loginname+", "+this.loginpw, event);
     // let uid = event.uid;
     let pref = localStorage.getItem('TKL-Halle-Login');
     let o;
