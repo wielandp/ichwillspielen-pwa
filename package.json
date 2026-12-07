@@ -36,7 +36,7 @@
     "ini": "^2.0.0",
     "js-sha256": "^0.9.0",
     "json-bigint": "^1.0.0",
-    "npm": "^7.24.2",
+    "npm": "^12.2.3",
     "rxjs": "^6.6.7",
     "sha": "^3.0.0",
     "stream": "^0.0.2",
@@ -46,7 +46,7 @@
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^22.3.0",
-    "@angular/cli": "^13.2.3",
+    "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^13.0.1",
     "@angular/language-service": "^13.0.1",
     "@types/jasmine": "~3.6.0",
